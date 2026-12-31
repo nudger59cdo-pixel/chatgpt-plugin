@@ -19,7 +19,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <Image src="/solana-image.svg" width="149" height="22" alt="Solana" />
           </Link>
 
-          <section className="">{/* add header links in here, if desired */}</section>
+          <section className="ml-auto">
+            <Link
+              href="/community"
+              className="rounded-full border border-white/20 px-4 py-2 text-sm font-medium text-white transition hover:border-white/50 hover:bg-white/10"
+            >
+              Community
+            </Link>
+          </section>
         </nav>
 
         {children}
