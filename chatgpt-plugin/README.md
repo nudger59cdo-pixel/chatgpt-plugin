@@ -18,6 +18,24 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
 
+## Use as a custom GPT Action
+
+ChatGPT's legacy plugin flow is no longer supported. This project exposes read-only Solana API
+operations through a GPT Action schema at `public/openapi.yaml`.
+
+1. Deploy the `chatgpt-plugin` directory as a Next.js app over HTTPS (Vercel is recommended).
+2. Configure `HELIUS_API_KEY`, `HYPERSPACE_API_KEY`, and `HELLOMOON_API_KEY` in the deployment
+   environment. Generate a long random `GPT_ACTION_API_KEY` (for example, with
+   `openssl rand -hex 32`) and set `SELF_URL` to the deployed app URL.
+3. Replace the example URL in `public/openapi.yaml` under `servers` with the deployed app URL, then
+   redeploy. The schema will be available at `https://<your-app>/openapi.yaml`.
+4. In the GPT editor, add an Action using that OpenAPI schema URL and select **API Key** with **Bearer**
+   authentication. Use the same `GPT_ACTION_API_KEY` value.
+
+Keep all keys in server environment settings or the GPT Action's authentication configuration; never
+put them in the OpenAPI schema or GPT instructions. The Action exposes read-only queries and does not
+sign or submit transactions.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
