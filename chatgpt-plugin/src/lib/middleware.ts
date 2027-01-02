@@ -1,4 +1,5 @@
 import { NextApiRequest, NextApiResponse, NextApiHandler } from "next";
+import { timingSafeEqual } from "crypto";
 import { resolveAddress, resolveToken } from "./address";
 
 export type Options = {
@@ -9,6 +10,28 @@ export type Options = {
 
 export function makeApiPostRequest(handler: NextApiHandler, options?: Options): NextApiHandler {
   return async (req: NextApiRequest, res: NextApiResponse) => {
+    const actionApiKey = process.env.GPT_ACTION_API_KEY;
+    const authorization = req.headers.authorization;
+    const [scheme, suppliedKey] =
+      typeof authorization === "string" ? authorization.split(" ", 2) : [];
+
+    if (!actionApiKey) {
+      res.status(503).send({ message: "API authentication is not configured" });
+      return;
+    }
+
+    const expectedKey = Buffer.from(actionApiKey);
+    const receivedKey = Buffer.from(suppliedKey ?? "");
+    if (
+      scheme?.toLowerCase() !== "bearer" ||
+      !suppliedKey ||
+      expectedKey.length !== receivedKey.length ||
+      !timingSafeEqual(expectedKey, receivedKey)
+    ) {
+      res.status(401).send({ message: "Invalid or missing bearer token" });
+      return;
+    }
+
     const rewriteQuery = options ? options.rewriteQuery : false;
 
     if (req.method != "POST") {

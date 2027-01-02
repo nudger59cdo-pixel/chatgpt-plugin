@@ -120,12 +120,23 @@ export default function CommunityPage() {
                       <p className="mt-1 text-sm text-slate-400">A place to learn, build, and grow together.</p>
                     </div>
                   </div>
-                  <button
-                    onClick={() => setIsFollowing((following) => !following)}
-                    className={`rounded-full px-5 py-2.5 text-sm font-semibold transition ${isFollowing ? "border border-white/20 bg-white/5 text-white hover:bg-white/10" : "bg-white text-slate-950 hover:bg-violet-100"}`}
-                  >
-                    {isFollowing ? "Following" : "Join community"}
-                  </button>
+                  <div className="flex flex-wrap items-center gap-3">
+                    <button
+                      onClick={() => setIsFollowing((following) => !following)}
+                      className={`rounded-full px-5 py-2.5 text-sm font-semibold transition ${isFollowing ? "border border-white/20 bg-white/5 text-white hover:bg-white/10" : "bg-white text-slate-950 hover:bg-violet-100"}`}
+                    >
+                      {isFollowing ? "Following" : "Join community"}
+                    </button>
+                    <a
+                      href="https://t.me/lukmanowen"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-2 rounded-full border border-sky-400/30 bg-sky-400/10 px-5 py-2.5 text-sm font-semibold text-sky-100 transition hover:bg-sky-400/20"
+                    >
+                      <ChatBubbleLeftRightIcon className="h-4 w-4" />
+                      Investors on Telegram
+                    </a>
+                  </div>
                 </div>
                 <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-white/10 pt-5 text-sm">
                   <span className="flex items-center gap-2 text-white"><UsersIcon className="h-4 w-4 text-violet-300" /><strong>4.2M</strong><span className="text-slate-400">members</span></span>

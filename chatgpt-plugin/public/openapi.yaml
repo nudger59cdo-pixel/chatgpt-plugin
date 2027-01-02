@@ -1,8 +1,13 @@
 openapi: 3.0.2
 info:
   title: Solana Labs API
-  description: An API for retrieving human-readable information about the Solana blockchain.
+  description: Read-only API for retrieving information about the Solana blockchain. Replace the example server with your deployed API URL before using this schema in a GPT Action.
   version: 1.0.0
+servers:
+  - url: https://your-deployment-host.example.com
+    description: Replace with the public URL of your deployed app.
+security:
+  - GPTActionBearer: []
 paths:
   /api/handlers/getAssetsByOwner:
     post:
@@ -20,8 +25,6 @@ paths:
           description: Successful Response
         "500":
           description: Validation Error
-      security:
-        - HTTPBearer: []
   /api/handlers/getAccountInfo:
     post:
       summary: getAccountInfo
@@ -41,8 +44,6 @@ paths:
           description: Successful Response
         "500":
           description: Validation Error
-      security:
-        - HTTPBearer: []
   /api/handlers/getTokenAccounts:
     post:
       summary: getTokenAccounts
@@ -61,8 +62,6 @@ paths:
           description: Successful Response
         "500":
           description: Validation Error
-      security:
-        - HTTPBearer: []
   /api/handlers/getBalance:
     post:
       summary: getBalance
@@ -81,8 +80,6 @@ paths:
           description: Successful Response
         "500":
           description: Validation Error
-      security:
-        - HTTPBearer: []
   /api/handlers/getTransaction:
     post:
       summary: getTransaction
@@ -96,13 +93,12 @@ paths:
           application/json:
             schema:
               $ref: "#/components/schemas/getTransactionRequest"
+        required: true
       responses:
         "200":
           description: Successful Response
         "500":
           description: Validation Error
-      security:
-        - HTTPBearer: []
   /api/handlers/getSignaturesForAddress:
     post:
       summary: getSignaturesForAddress
@@ -121,8 +117,6 @@ paths:
           description: Successful Response
         "500":
           description: Validation Error
-      security:
-        - HTTPBearer: []
   /api/handlers/getCollectionsByFloorPrice:
     post:
       summary: Search through Solana NFT collections by floor price
@@ -132,13 +126,12 @@ paths:
           application/json:
             schema:
               $ref: "#/components/schemas/getCollectionsByFloorPriceRequest"
+        required: true
       responses:
         "200":
           description: Successful Response
         "500":
           description: Validation Error
-      security:
-        - HTTPBearer: []
   /api/handlers/getListedCollectionNFTs:
     post:
       summary: Returns the listed NFTs in a collection available to purchase
@@ -148,13 +141,12 @@ paths:
           application/json:
             schema:
               $ref: "#/components/schemas/getListedCollectionNFTsRequest"
+        required: true
       responses:
         "200":
           description: Successful Response
         "500":
           description: Validation Error
-      security:
-        - HTTPBearer: []
   /api/handlers/getCollectionsByName:
     post:
       summary: Searches for NFT collections based on project name
@@ -164,13 +156,12 @@ paths:
           application/json:
             schema:
               $ref: "#/components/schemas/getCollectionsByNameRequest"
+        required: true
       responses:
         "200":
           description: Successful Response
         "500":
           description: Validation Error
-      security:
-        - HTTPBearer: []
   /api/handlers/getTotalValue:
     post:
       summary:
@@ -182,13 +173,12 @@ paths:
           application/json:
             schema:
               $ref: "#/components/schemas/getTotalValueRequest"
+        required: true
       responses:
         "200":
           description: Successful Response
         "500":
           description: Validation Error
-      security:
-        - HTTPBearer: []
   /api/handlers/walletName:
     post:
       summary:
@@ -201,16 +191,17 @@ paths:
           application/json:
             schema:
               type: object
+              required:
+                - walletName
               properties:
                 walletName:
                   type: string
+        required: true
       responses:
         "200":
           description: Successful Response
         "500":
           description: Validation Error
-      security:
-        - HTTPBearer: []
   /api/handlers/tokenName:
     post:
       summary:
@@ -222,17 +213,22 @@ paths:
           application/json:
             schema:
               type: object
+              required:
+                - tokenName
               properties:
                 tokenName:
                   type: string
+        required: true
       responses:
         "200":
           description: Successful Response
         "500":
           description: Validation Error
-      security:
-        - HTTPBearer: []
 components:
+  securitySchemes:
+    GPTActionBearer:
+      type: http
+      scheme: bearer
   schemas:
     getAccountInfoRequest:
       type: object
@@ -291,11 +287,15 @@ components:
           nullable: true
     getCollectionsByNameRequest:
       type: object
+      required:
+        - projectName
       properties:
         projectName:
           type: string
     getListedCollectionNFTsRequest:
       type: object
+      required:
+        - projectId
       properties:
         projectId:
           type: string
@@ -307,11 +307,9 @@ components:
           nullable: true
     getTotalValueRequest:
       type: object
+      required:
+        - address
       properties:
         address:
           type: string
           description: Base58 encoded PublicKey
-  securitySchemes:
-    HTTPBearer:
-      type: http
-      scheme: bearer
